@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import especialistasTela from "@/assets/hq_d_especialistas.png.asset.json";
 import foguete from "@/assets/foguete_dourado.png.asset.json";
@@ -56,6 +56,13 @@ function Telas() {
 }
 
 const CHECKOUT_URL = "#oferta";
+
+type Tema = "escuro" | "claro";
+
+function Logo({ tema, className = "h-10 w-auto" }: { tema: Tema; className?: string }) {
+  const img = <img src={logo.url} alt="Rocket Soluções" loading="lazy" className={className} />;
+  return tema === "claro" ? <span className="inline-flex rounded-xl bg-ink px-3 py-2">{img}</span> : img;
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -116,15 +123,30 @@ const faq = [
 ];
 
 function Index() {
+  const [tema, setTema] = useState<Tema>("escuro");
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("claro", tema === "claro");
+  }, [tema]);
+
   return (
     <main className="min-h-screen overflow-x-hidden bg-background pb-24 text-foreground md:pb-0">
       <div className="bg-primary px-4 py-2 text-center text-xs font-bold text-primary-foreground md:text-sm">
         Pagamento único · Acesso imediato · Garantia de 7 dias
       </div>
 
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-        <img src={logo.url} alt="Rocket Soluções" className="h-10 w-auto" />
-        <a href={CHECKOUT_URL} className="hidden rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground md:inline-block">Garantir acesso</a>
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
+        <Logo tema={tema} />
+        <div className="flex items-center gap-3">
+          <div className="inline-flex rounded-full border border-border bg-card p-1" role="group" aria-label="Versão da página">
+            {(["escuro", "claro"] as const).map((t) => (
+              <button key={t} type="button" onClick={() => setTema(t)} aria-pressed={tema === t} className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${tema === t ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+                {t === "escuro" ? "Escura" : "Clara"}
+              </button>
+            ))}
+          </div>
+          <a href={CHECKOUT_URL} className="hidden rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground md:inline-block">Garantir acesso</a>
+        </div>
       </header>
 
       {/* HERO */}
@@ -145,7 +167,13 @@ function Index() {
         </div>
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="absolute inset-10 rounded-full bg-primary/15 blur-3xl" />
-          <img src={foguete.url} alt="Foguete dourado decolando" fetchPriority="high" width={1024} height={1024} className="relative w-full mix-blend-lighten [mask-image:radial-gradient(circle_at_center,black_55%,transparent_75%)]" />
+          {tema === "claro" ? (
+            <div className="relative overflow-hidden rounded-3xl border border-border bg-ink p-4 sm:p-8">
+              <img src={foguete.url} alt="Foguete dourado decolando" fetchPriority="high" width={1024} height={1024} className="w-full mix-blend-lighten [mask-image:radial-gradient(circle_at_center,black_62%,transparent_82%)]" />
+            </div>
+          ) : (
+            <img src={foguete.url} alt="Foguete dourado decolando" fetchPriority="high" width={1024} height={1024} className="relative w-full mix-blend-lighten [mask-image:radial-gradient(circle_at_center,black_55%,transparent_75%)]" />
+          )}
         </div>
       </section>
 
@@ -265,7 +293,7 @@ function Index() {
       </section>
 
       <footer className="border-t border-border py-8 text-center text-xs text-muted-foreground">
-        <img src={logo.url} alt="Rocket Soluções" className="mx-auto mb-3 h-8 w-auto" loading="lazy" />
+        <span className="mb-3 flex justify-center"><Logo tema={tema} className="h-8 w-auto" /></span>
         Rocket Assessoria · Todos os direitos reservados
       </footer>
 

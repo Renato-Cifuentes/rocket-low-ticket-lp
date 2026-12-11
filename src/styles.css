@@ -160,6 +160,7 @@
   --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
+  --color-ink: var(--ink);
 }
 :root {
   --radius: 0.9rem;
@@ -182,5 +183,37 @@
   --ring: oklch(0.82 0.12 82);
   --gold: oklch(0.82 0.12 82);
   --gold-soft: oklch(0.82 0.12 82 / 0.14);
+  --ink: oklch(0.13 0.005 80);
 }
+
+/*
+ * Página na versão clara. A classe .claro entra no <html> quando o visitante
+ * escolhe "Clara" no topo da página, então vale para a página inteira.
+ * O dourado fica mais escuro que na versão escura para continuar legível no branco.
+ */
+.claro {
+  color-scheme: light;
+  --background: oklch(0.99 0.004 85);
+  --foreground: oklch(0.22 0.012 80);
+  --card: oklch(0.965 0.008 85);
+  --card-foreground: oklch(0.22 0.012 80);
+  --popover: oklch(0.99 0.004 85);
+  --popover-foreground: oklch(0.22 0.012 80);
+  --primary: oklch(0.55 0.115 75);
+  --primary-foreground: oklch(0.99 0.006 85);
+  --secondary: oklch(0.94 0.008 84);
+  --secondary-foreground: oklch(0.28 0.012 80);
+  --muted: oklch(0.94 0.008 84);
+  --muted-foreground: oklch(0.5 0.02 80);
+  --accent: oklch(0.93 0.02 82);
+  --accent-foreground: oklch(0.3 0.05 80);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.99 0.006 85);
+  --border: oklch(0.87 0.012 82);
+  --input: oklch(0.87 0.012 82);
+  --ring: oklch(0.55 0.115 75);
+  --gold: oklch(0.55 0.115 75);
+  --gold-soft: oklch(0.55 0.115 75 / 0.12);
+}
+
 body { font-family: var(--font-sans); }
