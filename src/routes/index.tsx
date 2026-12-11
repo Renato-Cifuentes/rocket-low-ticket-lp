@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import especialistasTela from "@/assets/especialistas.png.asset.json";
 import hero from "@/assets/sistema_dias_guia.png.asset.json";
 import home from "@/assets/home.png.asset.json";
 import estrategias from "@/assets/estrategias.png.asset.json";
@@ -9,6 +11,48 @@ import claroEstrategias from "@/assets/claro_estrategias.png.asset.json";
 import renato from "@/assets/renato.jpg.asset.json";
 import felipe from "@/assets/felipe.jpg.asset.json";
 import logo from "@/assets/rocket_logo_dourado.png.asset.json";
+
+const telas = {
+  escuro: [
+    { src: hero.url, t: "Plano de 14 dias", d: "Os dias em ordem e o acesso ao guia" },
+    { src: home.url, t: "Tela inicial", d: "Seu ponto de partida" },
+    { src: estrategias.url, t: "Estratégias", d: "O que aplicar no seu negócio" },
+    { src: especialistasTela.url, t: "Especialistas", d: "Quem criou o método" },
+  ],
+  claro: [
+    { src: claroPlano.url, t: "Plano de 14 dias", d: "Os dias em ordem e o acesso ao guia" },
+    { src: claroHome.url, t: "Tela inicial", d: "Seu ponto de partida" },
+    { src: claroEstrategias.url, t: "Estratégias", d: "O que aplicar no seu negócio" },
+    { src: claroMateriais.url, t: "Materiais de apoio", d: "O guia completo para baixar" },
+  ],
+};
+
+function Telas() {
+  const [modo, setModo] = useState<"escuro" | "claro">("escuro");
+  const lista = telas[modo];
+  return (
+    <div className="mt-8">
+      <div className="inline-flex rounded-full border border-border bg-background p-1">
+        {(["escuro", "claro"] as const).map((m) => (
+          <button key={m} type="button" onClick={() => setModo(m)} className={`rounded-full px-5 py-2 text-sm font-semibold transition ${modo === m ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+            {m === "escuro" ? "Versão escura" : "Versão clara"}
+          </button>
+        ))}
+      </div>
+      <div className="mt-8 grid gap-6 sm:grid-cols-2">
+        {lista.map((x) => (
+          <figure key={modo + x.t} className="overflow-hidden rounded-2xl border border-border bg-background">
+            <img src={x.src} alt={`${x.t} — ${modo === "escuro" ? "versão escura" : "versão clara"}`} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
+            <figcaption className="border-t border-border px-5 py-4">
+              <p className="font-display text-sm font-bold">{x.t}</p>
+              <p className="text-sm text-muted-foreground">{x.d}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const CHECKOUT_URL = "#oferta";
 
@@ -145,24 +189,13 @@ function Index() {
         <div className="mt-12 text-center"><Cta label="Quero começar hoje" /></div>
       </section>
 
-      {/* VERSÃO CLARA */}
+      {/* TELAS DO SISTEMA */}
       <section className="border-y border-border bg-card">
         <div className="mx-auto max-w-6xl px-5 py-20">
-          <Label>Claro ou escuro</Label>
+          <Label>Por dentro do sistema</Label>
           <h2 className="max-w-3xl font-display text-2xl font-bold md:text-4xl">Você entra e vê <span className="text-primary">exatamente isto.</span></h2>
-          <p className="mt-4 max-w-2xl text-muted-foreground">O portal funciona no claro e no escuro, no celular e no computador. Os dias aparecem na ordem, e o guia abre com um clique.</p>
-          <div className="mt-10 grid items-start gap-5 lg:grid-cols-[1.15fr_1fr]">
-            <div className="overflow-hidden rounded-2xl border-2 border-primary/50 bg-background shadow-2xl">
-              <img src={claroPlano.url} alt="Tela clara do portal com a lista dos 14 dias e o acesso ao guia" loading="lazy" className="w-full" />
-            </div>
-            <div className="grid gap-5">
-              <img src={claroHome.url} alt="Tela inicial clara do portal Rocket" loading="lazy" className="w-full rounded-xl border border-border" />
-              <div className="grid gap-5 sm:grid-cols-2">
-                <img src={claroMateriais.url} alt="Materiais de apoio na versão clara" loading="lazy" className="w-full rounded-xl border border-border" />
-                <img src={claroEstrategias.url} alt="Estratégias na versão clara" loading="lazy" className="w-full rounded-xl border border-border" />
-              </div>
-            </div>
-          </div>
+          <p className="mt-4 max-w-2xl text-muted-foreground">O portal tem versão escura e versão clara. Escolha a que preferir e veja cada tela.</p>
+          <Telas />
         </div>
       </section>
 
