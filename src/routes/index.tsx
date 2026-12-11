@@ -29,7 +29,7 @@ const telas = {
 };
 
 function Telas() {
-  const [modo, setModo] = useState<"escuro" | "claro">("escuro");
+  const [modo, setModo] = useState<"escuro" | "claro">("claro");
   const lista = telas[modo];
   return (
     <div className="mt-8">
