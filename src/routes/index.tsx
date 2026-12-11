@@ -81,9 +81,9 @@ function Cta({ label = "Quero acessar agora", full = false }: { label?: string; 
 
 function Price() {
   return (
-    <div className="flex items-end gap-3">
-      <p className="font-display text-4xl font-bold text-primary md:text-5xl"><span className="text-lg">12x</span> R$ 5,89</p>
-      <p className="pb-1 text-sm text-muted-foreground">ou R$ 57,90 à vista</p>
+    <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:gap-3">
+      <p className="whitespace-nowrap font-display text-4xl font-bold text-primary md:text-5xl"><span className="text-lg">12x</span> R$ 5,89</p>
+      <p className="whitespace-nowrap text-sm text-muted-foreground sm:pb-1">ou R$ 57,90 à vista</p>
     </div>
   );
 }
@@ -131,7 +131,7 @@ function Index() {
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-6 md:pt-12 lg:grid-cols-[1fr_1.25fr]">
         <div>
           <span className="inline-block rounded-md border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground">Criado pelos donos da agência Rocket Assessoria</span>
-          <h1 className="mt-6 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight md:text-6xl">
+          <h1 className="mt-6 font-display text-[1.9rem] font-bold leading-[1.1] tracking-tight md:text-6xl">
             Seu negócio atraindo clientes <span className="text-primary">em 14 dias.</span>
           </h1>
           <p className="mt-5 max-w-lg text-lg text-muted-foreground">
