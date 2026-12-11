@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import guia from "@/assets/guia.png.asset.json";
+import hero from "@/assets/sistema_plano_hd.png.asset.json";
 import home from "@/assets/home.png.asset.json";
 import estrategias from "@/assets/estrategias.png.asset.json";
 import renato from "@/assets/renato.jpg.asset.json";
@@ -68,7 +68,7 @@ const faq = [
 
 function Index() {
   return (
-    <main className="min-h-screen bg-background pb-24 text-foreground md:pb-0">
+    <main className="min-h-screen overflow-x-hidden bg-background pb-24 text-foreground md:pb-0">
       <div className="bg-primary px-4 py-2 text-center text-xs font-bold text-primary-foreground md:text-sm">
         Pagamento único · Acesso imediato · Garantia de 7 dias
       </div>
@@ -79,7 +79,7 @@ function Index() {
       </header>
 
       {/* HERO */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-6 md:pt-12 lg:grid-cols-[1.1fr_1fr]">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-6 md:pt-12 lg:grid-cols-[1fr_1.25fr]">
         <div>
           <span className="inline-block rounded-md border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground">Criado pelos donos da agência Rocket Assessoria</span>
           <h1 className="mt-6 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight md:text-6xl">
@@ -94,8 +94,15 @@ function Index() {
             <p className="text-xs text-muted-foreground">🔒 Compra segura · Acesso liberado logo após o pagamento</p>
           </div>
         </div>
-        <div className="overflow-hidden rounded-2xl border border-border shadow-2xl">
-          <img src={guia.url} alt="Plano de 14 dias dentro do sistema Rocket" fetchPriority="high" className="w-full" />
+        <div className="relative lg:-mr-24">
+          <div className="absolute -inset-6 rounded-[2rem] bg-primary/20 blur-3xl" />
+          <div className="relative overflow-hidden rounded-2xl border-2 border-primary/60 bg-card shadow-2xl">
+            <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
+              <span className="size-2.5 rounded-full bg-primary" /><span className="size-2.5 rounded-full bg-muted-foreground/40" /><span className="size-2.5 rounded-full bg-muted-foreground/40" />
+              <span className="ml-3 text-xs text-muted-foreground">Portal Rocket · Meu plano de 14 dias</span>
+            </div>
+            <img src={hero.url} alt="Plano de 14 dias dentro do sistema Rocket" fetchPriority="high" className="w-full" />
+          </div>
         </div>
       </section>
 
