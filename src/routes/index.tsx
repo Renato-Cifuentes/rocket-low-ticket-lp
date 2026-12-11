@@ -1,7 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import hero from "@/assets/sistema_plano_hd.png.asset.json";
+import hero from "@/assets/sistema_dias_guia.png.asset.json";
 import home from "@/assets/home.png.asset.json";
 import estrategias from "@/assets/estrategias.png.asset.json";
+import claroPlano from "@/assets/claro_plano.png.asset.json";
+import claroHome from "@/assets/claro_home.png.asset.json";
+import claroMateriais from "@/assets/claro_materiais.png.asset.json";
+import claroEstrategias from "@/assets/claro_estrategias.png.asset.json";
 import renato from "@/assets/renato.jpg.asset.json";
 import felipe from "@/assets/felipe.jpg.asset.json";
 import logo from "@/assets/rocket_logo_dourado.png.asset.json";
@@ -101,7 +105,7 @@ function Index() {
               <span className="size-2.5 rounded-full bg-primary" /><span className="size-2.5 rounded-full bg-muted-foreground/40" /><span className="size-2.5 rounded-full bg-muted-foreground/40" />
               <span className="ml-3 text-xs text-muted-foreground">Portal Rocket · Meu plano de 14 dias</span>
             </div>
-            <img src={hero.url} alt="Plano de 14 dias dentro do sistema Rocket" fetchPriority="high" className="w-full" />
+            <img src={hero.url} alt="Lista dos 14 dias e o botão de acesso ao guia dentro do sistema Rocket" fetchPriority="high" className="w-full" />
           </div>
         </div>
       </section>
@@ -139,6 +143,27 @@ function Index() {
           </div>
         </div>
         <div className="mt-12 text-center"><Cta label="Quero começar hoje" /></div>
+      </section>
+
+      {/* VERSÃO CLARA */}
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto max-w-6xl px-5 py-20">
+          <Label>Claro ou escuro</Label>
+          <h2 className="max-w-3xl font-display text-2xl font-bold md:text-4xl">Você entra e vê <span className="text-primary">exatamente isto.</span></h2>
+          <p className="mt-4 max-w-2xl text-muted-foreground">O portal funciona no claro e no escuro, no celular e no computador. Os dias aparecem na ordem, e o guia abre com um clique.</p>
+          <div className="mt-10 grid items-start gap-5 lg:grid-cols-[1.15fr_1fr]">
+            <div className="overflow-hidden rounded-2xl border-2 border-primary/50 bg-background shadow-2xl">
+              <img src={claroPlano.url} alt="Tela clara do portal com a lista dos 14 dias e o acesso ao guia" loading="lazy" className="w-full" />
+            </div>
+            <div className="grid gap-5">
+              <img src={claroHome.url} alt="Tela inicial clara do portal Rocket" loading="lazy" className="w-full rounded-xl border border-border" />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <img src={claroMateriais.url} alt="Materiais de apoio na versão clara" loading="lazy" className="w-full rounded-xl border border-border" />
+                <img src={claroEstrategias.url} alt="Estratégias na versão clara" loading="lazy" className="w-full rounded-xl border border-border" />
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ESPECIALISTAS */}
