@@ -14,14 +14,14 @@ import logo from "@/assets/rocket_logo_dourado.png.asset.json";
 
 const telas = {
   escuro: [
-    { src: hero.url, t: "Plano de 14 dias", d: "Os dias em ordem e o acesso ao guia" },
     { src: home.url, t: "Tela inicial", d: "Seu ponto de partida" },
+    { src: hero.url, t: "Plano de 14 dias", d: "Os dias em ordem e o acesso ao guia" },
     { src: estrategias.url, t: "Estratégias", d: "O que aplicar no seu negócio" },
     { src: especialistasTela.url, t: "Especialistas", d: "Quem criou o método" },
   ],
   claro: [
-    { src: claroPlano.url, t: "Plano de 14 dias", d: "Os dias em ordem e o acesso ao guia" },
     { src: claroHome.url, t: "Tela inicial", d: "Seu ponto de partida" },
+    { src: claroPlano.url, t: "Plano de 14 dias", d: "Os dias em ordem e o acesso ao guia" },
     { src: claroEstrategias.url, t: "Estratégias", d: "O que aplicar no seu negócio" },
     { src: claroMateriais.url, t: "Materiais de apoio", d: "O guia completo para baixar" },
   ],
