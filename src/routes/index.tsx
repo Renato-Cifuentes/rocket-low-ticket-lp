@@ -1,18 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import home from "@/assets/home.png.asset.json";
 import guia from "@/assets/guia.png.asset.json";
-import especialistas from "@/assets/especialistas.png.asset.json";
+import home from "@/assets/home.png.asset.json";
 import estrategias from "@/assets/estrategias.png.asset.json";
+import renato from "@/assets/renato.jpg.asset.json";
+import felipe from "@/assets/felipe.jpg.asset.json";
+import logo from "@/assets/rocket_logo_dourado.png.asset.json";
 
 const CHECKOUT_URL = "#oferta";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Rocket — Seu marketing pronto em 14 dias | R$ 57,90" },
-      { name: "description", content: "Portal Rocket: plano guiado de 14 dias para seu negócio ser encontrado, atrair e vender. Por R$ 57,90 ou 12x de R$ 5,89." },
-      { property: "og:title", content: "Rocket — Seu marketing pronto em 14 dias" },
-      { property: "og:description", content: "Plano guiado de 14 dias por R$ 57,90 ou 12x de R$ 5,89." },
+      { title: "Método Rocket — Marketing local em 14 dias | 12x R$ 5,89" },
+      { name: "description", content: "O passo a passo da agência Rocket Assessoria para seu negócio atrair clientes em 14 dias. R$ 57,90 ou 12x de R$ 5,89." },
+      { property: "og:title", content: "Método Rocket — Marketing local em 14 dias" },
+      { property: "og:description", content: "O passo a passo da agência Rocket Assessoria por 12x de R$ 5,89." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -20,179 +22,198 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Cta({ label = "Quero acessar agora" }: { label?: string }) {
+function Cta({ label = "Quero acessar agora", full = false }: { label?: string; full?: boolean }) {
   return (
-    <a href={CHECKOUT_URL} className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-base font-bold text-primary-foreground transition hover:scale-[1.03]">
-      {label} →
+    <a href={CHECKOUT_URL} className={`${full ? "flex w-full" : "inline-flex"} items-center justify-center rounded-xl bg-primary px-8 py-5 text-base font-extrabold uppercase tracking-wide text-primary-foreground transition hover:brightness-110 active:scale-[0.98]`}>
+      {label}
     </a>
   );
 }
 
-function Shot({ src, alt }: { src: string; alt: string }) {
+function Price() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
-      <div className="flex gap-1.5 border-b border-border px-4 py-3">
-        <span className="size-2.5 rounded-full bg-muted-foreground/40" />
-        <span className="size-2.5 rounded-full bg-muted-foreground/40" />
-        <span className="size-2.5 rounded-full bg-primary/70" />
-      </div>
-      <img src={src} alt={alt} loading="lazy" className="w-full" />
+    <div className="flex items-end gap-3">
+      <p className="font-display text-4xl font-bold text-primary md:text-5xl"><span className="text-lg">12x</span> R$ 5,89</p>
+      <p className="pb-1 text-sm text-muted-foreground">ou R$ 57,90 à vista</p>
     </div>
   );
 }
 
-const dias = [
-  "WhatsApp Business", "Atendimento pronto", "Uma oferta irresistível", "Sua empresa no Google",
-  "Instagram profissional", "Conteúdo que vende", "Prova social", "Primeira campanha",
+function Label({ children }: { children: string }) {
+  return <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-primary">{children}</p>;
+}
+
+const dores = [
+  "Posta no Instagram e ninguém chama no WhatsApp",
+  "Não aparece quando procuram seu serviço no Google",
+  "Já pensou em agência, mas o valor não cabe agora",
+  "Não sabe por onde começar e acaba deixando para depois",
 ];
 
-const beneficios = [
-  ["Plano de 14 dias", "Um passo por dia, do WhatsApp à sua primeira campanha. Sem enrolação."],
-  ["170 tarefas guiadas", "Checklist com progresso salvo. Você sempre sabe o que fazer em seguida."],
-  ["Estratégias prontas", "Ideias testadas para atrair, conectar e converter clientes locais."],
-  ["Materiais de apoio", "Tutoriais das plataformas e fichas para acompanhar seus resultados."],
-  ["Feito por especialistas", "Criado pelos donos da agência Rocket Assessoria."],
-  ["No seu ritmo", "Acesse do celular ou computador, quando quiser."],
+const entregas = [
+  ["14 dias de ação guiada", "Um passo por dia: do WhatsApp Business à sua primeira campanha."],
+  ["170 tarefas com checklist", "Marque o que fez e veja seu progresso. Nada de ficar perdido."],
+  ["Estratégias da agência", "O que a Rocket aplica nos clientes, adaptado para você fazer sozinho."],
+  ["Tutoriais e fichas", "Materiais de apoio para cada plataforma e para medir seus resultados."],
 ];
 
 const faq = [
-  ["Preciso entender de marketing?", "Não. O guia foi feito para quem vai divulgar o próprio negócio pela primeira vez."],
-  ["Como recebo o acesso?", "Logo após a compra você recebe seu convite para entrar no portal."],
+  ["Preciso entender de marketing?", "Não. O método foi feito para quem vai divulgar o próprio negócio pela primeira vez."],
+  ["Quem criou o sistema?", "Renato Cifuentes e Felipe Nunes, especialistas e donos da agência de marketing Rocket Assessoria."],
+  ["Como recebo o acesso?", "Logo após a compra você recebe o convite para entrar no portal."],
   ["Quanto tempo leva por dia?", "Poucos minutos. Cada dia tem tarefas curtas e objetivas."],
-  ["Quem desenvolveu o sistema?", "Renato Cifuentes e Felipe Nunes, especialistas e donos da agência de marketing Rocket Assessoria."],
-  ["Tem garantia?", "Sim, 7 dias. Se não gostar, devolvemos 100% do valor."],
-  ["É pagamento único?", "Sim: R$ 57,90 à vista ou em até 12x de R$ 5,89."],
+  ["É mensalidade?", "Não. Pagamento único de R$ 57,90, ou em até 12x de R$ 5,89."],
+  ["E se eu não gostar?", "Você tem 7 dias de garantia. Pediu, devolvemos 100% do valor."],
 ];
 
 function Index() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <span className="font-display text-xl text-primary">🚀 Rocket Soluções</span>
-        <a href={CHECKOUT_URL} className="rounded-full border border-primary/50 px-5 py-2 text-sm font-semibold text-primary hover:bg-gold-soft">Garantir acesso</a>
+    <main className="min-h-screen bg-background pb-24 text-foreground md:pb-0">
+      <div className="bg-primary px-4 py-2 text-center text-xs font-bold text-primary-foreground md:text-sm">
+        Pagamento único · Acesso imediato · Garantia de 7 dias
+      </div>
+
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+        <img src={logo.url} alt="Rocket Soluções" className="h-10 w-auto" />
+        <a href={CHECKOUT_URL} className="hidden rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground md:inline-block">Garantir acesso</a>
       </header>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-10 lg:grid-cols-2">
+      {/* HERO */}
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-6 md:pt-12 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-primary">Criado pelos donos da Rocket Assessoria</p>
-          <h1 className="font-display text-4xl font-extrabold leading-[1.1] md:text-6xl">
-            Seu negócio pronto para <em className="text-primary">vender no digital</em> em 14 dias.
+          <span className="inline-block rounded-md border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground">Criado pelos donos da agência Rocket Assessoria</span>
+          <h1 className="mt-6 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight md:text-6xl">
+            Seu negócio atraindo clientes <span className="text-primary">em 14 dias.</span>
           </h1>
-          <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-            Um sistema que te guia, dia após dia, para ser encontrado, atrair clientes e vender mais. Estratégia e tecnologia num só lugar.
+          <p className="mt-5 max-w-lg text-lg text-muted-foreground">
+            O mesmo método que a agência usa com os clientes, num passo a passo simples para você aplicar sozinho, mesmo sem entender de marketing.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-5">
+          <div className="mt-8 space-y-5">
+            <Price />
             <Cta />
-            <p className="text-sm text-muted-foreground">12x de <strong className="text-foreground">R$ 5,89</strong><br />ou R$ 57,90 à vista</p>
+            <p className="text-xs text-muted-foreground">🔒 Compra segura · Acesso liberado logo após o pagamento</p>
           </div>
         </div>
-        <img src={home.url} alt="Tela inicial do portal Rocket" className="rounded-2xl border border-border shadow-2xl" />
-      </section>
-
-      <section className="border-y border-border bg-card/50">
-        <div className="mx-auto grid max-w-6xl grid-cols-3 gap-6 px-6 py-10 text-center">
-          {[["14", "dias de ação"], ["170", "tarefas guiadas"], ["4", "etapas completas"]].map(([n, l]) => (
-            <div key={l}><p className="font-display text-4xl font-extrabold text-primary">{n}</p><p className="text-sm text-muted-foreground">{l}</p></div>
-          ))}
+        <div className="overflow-hidden rounded-2xl border border-border shadow-2xl">
+          <img src={guia.url} alt="Plano de 14 dias dentro do sistema Rocket" fetchPriority="high" className="w-full" />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-24">
-        <h2 className="text-center font-display text-3xl font-extrabold md:text-4xl">Veja o sistema por dentro</h2>
-        <p className="mx-auto mt-4 max-w-xl text-center text-muted-foreground">Seu plano de crescimento organizado, com progresso salvo e tudo que você precisa em cada etapa.</p>
-        <div className="mt-14"><Shot src={guia.url} alt="Plano de 14 dias com checklist" /></div>
-        <div className="mt-10 grid gap-10 md:grid-cols-2">
-          <Shot src={estrategias.url} alt="Página de estratégias" />
-          <Shot src={especialistas.url} alt="Página dos especialistas" />
+      {/* DOR */}
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <Label>Se identifica?</Label>
+          <h2 className="font-display text-2xl font-bold md:text-4xl">Você trabalha muito, mas o cliente não te encontra.</h2>
+          <ul className="mt-8 grid gap-3 md:grid-cols-2">
+            {dores.map((d) => (
+              <li key={d} className="flex gap-3 rounded-xl border border-border bg-background p-4"><span className="text-destructive">✕</span>{d}</li>
+            ))}
+          </ul>
+          <p className="mt-8 text-lg">A boa notícia: <strong className="text-primary">não falta talento, falta um plano.</strong> E é isso que você recebe.</p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <h2 className="font-display text-3xl font-extrabold md:text-4xl">O que você recebe</h2>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {beneficios.map(([t, d]) => (
-            <div key={t} className="rounded-2xl border border-border bg-card p-6">
-              <div className="mb-4 size-9 rounded-full bg-gold-soft" />
-              <h3 className="text-lg font-bold">{t}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+      {/* O QUE RECEBE */}
+      <section className="mx-auto max-w-6xl px-5 py-20">
+        <Label>O que você recebe</Label>
+        <h2 className="font-display text-2xl font-bold md:text-4xl">Tudo pronto. Você só segue o passo a passo.</h2>
+        <div className="mt-10 grid gap-10 lg:grid-cols-2">
+          <ul className="space-y-4">
+            {entregas.map(([t, d], i) => (
+              <li key={t} className="flex gap-4 rounded-xl border border-border bg-card p-5">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary font-display text-sm font-bold text-primary-foreground">{i + 1}</span>
+                <div><h3 className="font-bold">{t}</h3><p className="mt-1 text-sm text-muted-foreground">{d}</p></div>
+              </li>
+            ))}
+          </ul>
+          <div className="space-y-4">
+            <img src={home.url} alt="Tela inicial do portal" loading="lazy" className="rounded-xl border border-border" />
+            <img src={estrategias.url} alt="Estratégias do portal" loading="lazy" className="rounded-xl border border-border" />
+          </div>
+        </div>
+        <div className="mt-12 text-center"><Cta label="Quero começar hoje" /></div>
+      </section>
+
+      {/* ESPECIALISTAS */}
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto max-w-6xl px-5 py-20">
+          <Label>Quem está por trás</Label>
+          <h2 className="max-w-3xl font-display text-2xl font-bold md:text-4xl">Desenvolvido por especialistas, donos da agência <span className="text-primary">Rocket Assessoria</span>.</h2>
+          <p className="mt-4 max-w-2xl text-muted-foreground">Mais de R$ 10 milhões investidos em tráfego pago pela agência. Agora o método está organizado para você aplicar no seu negócio.</p>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {[
+              [renato.url, "Renato Cifuentes", "Estratégia & Tráfego", "Marketing digital e gestão de tráfego para conectar negócios aos clientes certos."],
+              [felipe.url, "Felipe Nunes", "Tecnologia & Vendas", "Sistemas, automações e estratégia de vendas para escalar resultados."],
+            ].map(([img, n, r, d]) => (
+              <div key={n} className="overflow-hidden rounded-2xl border border-border bg-background">
+                <img src={img} alt={n} loading="lazy" className="aspect-[4/3] w-full object-cover object-top" />
+                <div className="p-6">
+                  <p className="text-xs font-bold uppercase tracking-widest text-primary">{r}</p>
+                  <h3 className="mt-1 font-display text-xl font-bold">{n}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* OFERTA */}
+      <section id="oferta" className="px-5 py-20">
+        <div className="mx-auto max-w-md">
+          <h2 className="text-center font-display text-2xl font-bold md:text-3xl">Comece hoje por menos de <span className="text-primary">R$ 0,20 por dia</span></h2>
+          <div className="mt-8 overflow-hidden rounded-2xl border-2 border-primary bg-card">
+            <div className="bg-primary py-3 text-center text-sm font-extrabold uppercase tracking-widest text-primary-foreground">Acesso completo</div>
+            <div className="p-7">
+              <ul className="space-y-3 text-sm">
+                {["Plano completo de 14 dias", "170 tarefas com checklist", "Estratégias da Rocket Assessoria", "Tutoriais e materiais de apoio", "Garantia de 7 dias"].map((x) => (
+                  <li key={x} className="flex gap-3"><span className="font-bold text-primary">✓</span>{x}</li>
+                ))}
+              </ul>
+              <div className="my-7 border-t border-border pt-7 text-center">
+                <p className="text-sm text-muted-foreground">12x de</p>
+                <p className="font-display text-6xl font-bold text-primary">R$ 5,89</p>
+                <p className="mt-2 text-muted-foreground">ou <strong className="text-foreground">R$ 57,90</strong> à vista</p>
+              </div>
+              <Cta label="Quero meu acesso" full />
+              <p className="mt-4 text-center text-xs text-muted-foreground">🔒 Pagamento seguro · Pix, cartão ou boleto</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <h2 className="font-display text-3xl font-extrabold md:text-4xl">Pequenos passos. <em className="text-primary">Grandes resultados.</em></h2>
-        <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {dias.map((d, i) => (
-            <li key={d} className="rounded-xl border border-border p-4">
-              <p className="text-xs font-bold text-primary">DIA {String(i + 1).padStart(2, "0")}</p>
-              <p className="mt-1 font-semibold">{d}</p>
-            </li>
-          ))}
-          <li className="rounded-xl border border-dashed border-primary/50 p-4 text-sm text-muted-foreground sm:col-span-2 lg:col-span-4">…e mais 6 dias até a sua primeira campanha.</li>
-        </ol>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <div className="grid gap-10 rounded-3xl border border-border bg-card p-8 md:grid-cols-[1fr_1.2fr] md:p-12">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">Quem criou</p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold md:text-4xl">Desenvolvido por quem vive marketing todos os dias</h2>
-          </div>
-          <p className="text-muted-foreground">O sistema Rocket foi criado por <strong className="text-foreground">Renato Cifuentes e Felipe Nunes</strong>, especialistas da área e donos da <strong className="text-foreground">agência de marketing Rocket Assessoria</strong>. Tudo o que eles aplicam com os clientes da agência foi organizado em um passo a passo simples, para você colocar em prática sozinho, no seu ritmo.</p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <h2 className="font-display text-3xl font-extrabold md:text-4xl">É para você se…</h2>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-          {["Tem um negócio local e quer mais clientes", "Nunca divulgou seu negócio na internet", "Não tem verba para contratar uma agência agora", "Quer um passo a passo claro, sem enrolação"].map((x) => (
-            <li key={x} className="flex gap-3 rounded-xl border border-border bg-card p-4"><span className="font-bold text-primary">✓</span>{x}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="oferta" className="px-6 pb-24">
-        <div className="mx-auto max-w-md overflow-hidden rounded-3xl border-2 border-primary bg-card">
-          <div className="bg-primary py-3 text-center text-sm font-extrabold uppercase tracking-widest text-primary-foreground">Acesso completo ao sistema</div>
-          <div className="p-8">
-            <ul className="space-y-3 text-sm">
-              {["Plano completo de 14 dias", "170 tarefas com progresso salvo", "Estratégias prontas para aplicar", "Materiais de apoio e tutoriais", "Método da Rocket Assessoria"].map((x) => (
-                <li key={x} className="flex gap-3 border-b border-border pb-3"><span className="font-bold text-primary">✓</span>{x}</li>
-              ))}
-            </ul>
-            <div className="mt-8 text-center">
-              <p className="text-sm text-muted-foreground">Pagamento único · acesso imediato</p>
-              <p className="mt-3 text-lg font-semibold">12x de</p>
-              <p className="text-6xl font-extrabold tracking-tight text-primary">R$ 5,89</p>
-              <p className="mt-1 text-muted-foreground">ou R$ 57,90 à vista</p>
-            </div>
-            <a href={CHECKOUT_URL} className="mt-8 block rounded-xl bg-primary py-4 text-center text-lg font-extrabold uppercase text-primary-foreground transition hover:brightness-110">Quero meu acesso</a>
-            <p className="mt-4 text-center text-xs text-muted-foreground">🔒 Compra 100% segura · Garantia de 7 dias</p>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 pb-24">
+      {/* GARANTIA */}
+      <section className="mx-auto max-w-3xl px-5 pb-20">
         <div className="flex flex-col items-center gap-6 rounded-2xl border border-border bg-card p-8 text-center sm:flex-row sm:text-left">
-          <div className="flex size-24 shrink-0 flex-col items-center justify-center rounded-full border-4 border-primary text-primary"><span className="text-3xl font-extrabold leading-none">7</span><span className="text-xs font-bold">DIAS</span></div>
-          <div><h3 className="text-xl font-extrabold">Garantia incondicional de 7 dias</h3><p className="mt-2 text-sm text-muted-foreground">Entre, teste e aplique. Se não gostar, peça o reembolso em até 7 dias e devolvemos 100% do valor.</p></div>
+          <div className="flex size-24 shrink-0 flex-col items-center justify-center rounded-full border-4 border-primary text-primary"><span className="font-display text-3xl font-bold leading-none">7</span><span className="text-xs font-bold">DIAS</span></div>
+          <div><h3 className="font-display text-lg font-bold">Risco zero para você</h3><p className="mt-2 text-sm text-muted-foreground">Entre, teste e aplique. Se em até 7 dias achar que não é para você, devolvemos 100% do valor. Sem perguntas.</p></div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 pb-24">
-        <h2 className="text-center font-display text-3xl font-extrabold md:text-4xl">Perguntas frequentes</h2>
-        <div className="mt-10 space-y-3">
+      {/* FAQ */}
+      <section className="mx-auto max-w-3xl px-5 pb-20">
+        <h2 className="text-center font-display text-2xl font-bold md:text-3xl">Perguntas frequentes</h2>
+        <div className="mt-8 space-y-3">
           {faq.map(([q, a]) => (
-            <details key={q} className="rounded-xl border border-border bg-card p-5">
-              <summary className="cursor-pointer font-semibold">{q}</summary>
+            <details key={q} className="group rounded-xl border border-border bg-card p-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between font-semibold">{q}<span className="text-primary transition group-open:rotate-45">+</span></summary>
               <p className="mt-3 text-sm text-muted-foreground">{a}</p>
             </details>
           ))}
         </div>
+        <div className="mt-12 text-center"><Cta label="Garantir meu acesso" /></div>
       </section>
 
-      <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">Rocket Assessoria · Seu próximo nível começa aqui.</footer>
+      <footer className="border-t border-border py-8 text-center text-xs text-muted-foreground">
+        <img src={logo.url} alt="Rocket Soluções" className="mx-auto mb-3 h-8 w-auto" loading="lazy" />
+        Rocket Assessoria · Todos os direitos reservados
+      </footer>
+
+      {/* Barra fixa no celular */}
+      <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border bg-background/95 px-4 py-3 backdrop-blur md:hidden">
+        <div className="min-w-0"><p className="font-display text-lg font-bold text-primary">12x R$ 5,89</p><p className="text-xs text-muted-foreground">ou R$ 57,90 à vista</p></div>
+        <a href={CHECKOUT_URL} className="shrink-0 rounded-lg bg-primary px-5 py-3 text-sm font-extrabold uppercase text-primary-foreground">Comprar</a>
+      </div>
     </main>
   );
 }
