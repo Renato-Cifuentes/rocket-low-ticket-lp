@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import especialistasTela from "@/assets/especialistas.png.asset.json";
-import hero from "@/assets/sistema_dias_guia.png.asset.json";
-import home from "@/assets/home.png.asset.json";
-import estrategias from "@/assets/estrategias.png.asset.json";
-import claroPlano from "@/assets/claro_plano.png.asset.json";
-import claroHome from "@/assets/claro_home.png.asset.json";
-import claroMateriais from "@/assets/claro_materiais.png.asset.json";
-import claroEstrategias from "@/assets/claro_estrategias.png.asset.json";
+import especialistasTela from "@/assets/hq_d_especialistas.png.asset.json";
+import foguete from "@/assets/foguete_dourado.png.asset.json";
+import hero from "@/assets/hq_d_plano.png.asset.json";
+import home from "@/assets/hq_d_home.png.asset.json";
+import estrategias from "@/assets/hq_d_estrategias.png.asset.json";
+import claroPlano from "@/assets/hq_l_plano.png.asset.json";
+import claroHome from "@/assets/hq_l_home.png.asset.json";
+import claroMateriais from "@/assets/hq_l_materiais.png.asset.json";
+import claroEstrategias from "@/assets/hq_l_estrategias.png.asset.json";
 import renato from "@/assets/renato.jpg.asset.json";
 import felipe from "@/assets/felipe.jpg.asset.json";
 import logo from "@/assets/rocket_logo_dourado.png.asset.json";
@@ -42,7 +43,7 @@ function Telas() {
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
         {lista.map((x) => (
           <figure key={modo + x.t} className="overflow-hidden rounded-2xl border border-border bg-background">
-            <img src={x.src} alt={`${x.t} — ${modo === "escuro" ? "versão escura" : "versão clara"}`} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
+            <img src={x.src} alt={`${x.t} — ${modo === "escuro" ? "versão escura" : "versão clara"}`} loading="lazy" className="aspect-[16/10] w-full" />
             <figcaption className="border-t border-border px-5 py-4">
               <p className="font-display text-sm font-bold">{x.t}</p>
               <p className="text-sm text-muted-foreground">{x.d}</p>
@@ -142,15 +143,9 @@ function Index() {
             <p className="text-xs text-muted-foreground">🔒 Compra segura · Acesso liberado logo após o pagamento</p>
           </div>
         </div>
-        <div className="relative lg:-mr-24">
-          <div className="absolute -inset-6 rounded-[2rem] bg-primary/20 blur-3xl" />
-          <div className="relative overflow-hidden rounded-2xl border-2 border-primary/60 bg-card shadow-2xl">
-            <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
-              <span className="size-2.5 rounded-full bg-primary" /><span className="size-2.5 rounded-full bg-muted-foreground/40" /><span className="size-2.5 rounded-full bg-muted-foreground/40" />
-              <span className="ml-3 text-xs text-muted-foreground">Portal Rocket · Meu plano de 14 dias</span>
-            </div>
-            <img src={hero.url} alt="Lista dos 14 dias e o botão de acesso ao guia dentro do sistema Rocket" fetchPriority="high" className="w-full" />
-          </div>
+        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+          <div className="absolute inset-10 rounded-full bg-primary/15 blur-3xl" />
+          <img src={foguete.url} alt="Foguete dourado decolando" fetchPriority="high" width={1024} height={1024} className="relative w-full mix-blend-lighten [mask-image:radial-gradient(circle_at_center,black_55%,transparent_75%)]" />
         </div>
       </section>
 
